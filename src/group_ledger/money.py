@@ -9,11 +9,11 @@ def format_cents(cents: int) -> str:
     - handles both cases of double and single digit 
     
     >>> format_cents(1234)
-    "$12.34"
+    '$12.34'
     >>> format_cents(5)
-    "$0.05"
+    '$0.05'
     >>> format_cents(-250)
-    "-$2.50"
+    '-$2.50'
     """
     sign = "-" if cents < 0 else ""
 
