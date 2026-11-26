@@ -1,4 +1,4 @@
-def format_cents(cents: int) -> str:
+def format_cents(cents: int, symbol: str = "$") -> str:
     """
     Function takes a whole number of cents and returns a dollar string
 
@@ -21,7 +21,7 @@ def format_cents(cents: int) -> str:
 
     # equivalent to building a string
     # (IF cents < 0: "-") + "$" + str(dollars) + "." + f"{remaining_cents:02d}"
-    return f"{sign}${dollars}.{remaining_cents:02d}"
+    return f"{sign}{symbol}{dollars}.{remaining_cents:02d}"
 
 
 '''
