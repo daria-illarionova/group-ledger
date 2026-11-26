@@ -19,7 +19,6 @@ class Settings:
             raise ValueError("GROUP_LEDGER_CURRENCY_SYMBOL must not be empty")
         if log_level not in VALID_LOG_LEVELS:
             raise ValueError(
-                f"GROUP_LEDGER_LOG_LEVEL must be one of "
-                f"{sorted(VALID_LOG_LEVELS)}, got {log_level!r}"
+                f"GROUP_LEDGER_LOG_LEVEL must be one of {sorted(VALID_LOG_LEVELS)}, got {log_level!r}"
             )
         return cls(currency_symbol=symbol, log_level=log_level)
