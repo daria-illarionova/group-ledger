@@ -8,6 +8,7 @@ from dotenv import load_dotenv
 from group_ledger.config import Settings
 from group_ledger.errors import InvalidExpenseError
 from group_ledger.expenses import load_expenses
+from group_ledger.ledger import compute_balances, settle_up
 from group_ledger.money import format_cents
 
 logger = logging.getLogger(__name__)
@@ -42,3 +43,16 @@ def main() -> None:
     for expense in expenses:
         amount = format_cents(expense.amount_cents, settings.currency_symbol)
         print(f"{expense.payer:<10} {amount:>10}  {expense.description}")
+
+    # set comprehension: each payer's name, once. sorted() turns it into a list in a fixed order.
+    people = sorted({expense.payer for expense in expenses})
+    balances = compute_balances(expenses, people)
+
+    print("\nBalances")
+    for person, balance in balances.items():
+        print(f"  {person:<10} {format_cents(balance, settings.currency_symbol):>10}")
+
+    print("\nSettle up")
+    for transfer in settle_up(balances):
+        amount = format_cents(transfer.amount_cents, settings.currency_symbol)
+        print(f"  {transfer.debtor} pays {transfer.creditor} {amount}")
